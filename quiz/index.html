@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기초 영문법 마스터: 동명사 & 관계대명사 who</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Noto Sans KR Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6eeff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 폭죽 캔버스: 화면 전체를 덮되 클릭은 통과시킴 */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* 부드러운 카드 등장 애니메이션 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.4s ease-out forwards;
+        }
+
+        /* 오답 시 흔들림 애니메이션 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* 선택지 호버 및 클릭 트랜지션 */
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
+        }
+        .option-btn:not(:disabled):active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-700 flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- 폭죽 파티클 애니메이션 캔버스 -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- 메인 컨테이너 -->
+    <main class="w-full max-w-2xl z-10 my-auto">
+        
+        <!-- 1. 시작 화면 (Start Screen) -->
+        <section id="start-screen" class="bg-white rounded-3xl shadow-xl border border-indigo-50 p-6 sm:p-10 text-center animate-fade-in-up">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 text-3xl mb-6 shadow-inner">
+                ✨
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-xs font-bold tracking-wide mb-3">
+                왕초보 탈출! 핵심 영문법 퀴즈
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-black text-slate-900 mb-4 leading-tight">
+                동명사 &amp; 관계대명사 <span class="text-indigo-600">who</span><br>기초 마스터 퀴즈
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base mb-8 leading-relaxed max-w-md mx-auto">
+                어려운 문법 용어는 잠시 잊으세요! <br class="hidden sm:inline">
+                우리말 뜻과 자연스러운 상황을 생각하며 총 <strong>10문제</strong>를 풀다 보면<br class="hidden sm:inline">
+                동명사와 관계대명사 <strong>who</strong>의 원리가 저절로 이해됩니다.
+            </p>
+
+            <!-- 학습 포인트 요약 카드 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left mb-8">
+                <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100">
+                    <div class="font-bold text-sky-900 text-sm mb-1 flex items-center gap-1.5">
+                        <span class="text-base">🏃‍♂️</span> 동명사 (동사 + ing)
+                    </div>
+                    <p class="text-xs text-sky-700 leading-relaxed">
+                        동사를 명사처럼 변신시켜 <strong>'~하는 것'</strong>이라는 뜻을 만드는 마법! (예: swimming 수영하는 것)
+                    </p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100">
+                    <div class="font-bold text-amber-900 text-sm mb-1 flex items-center gap-1.5">
+                        <span class="text-base">🙋‍♀️</span> 관계대명사 who
+                    </div>
+                    <p class="text-xs text-amber-800 leading-relaxed">
+                        앞에 나온 <strong>'사람'</strong>이 어떤 사람인지 뒤에서 길게 설명해 주는 연결고리!
+                    </p>
+                </div>
+            </div>
+
+            <button id="start-btn" class="w-full sm:w-auto px-10 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-lg shadow-indigo-200 transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-base sm:text-lg cursor-pointer">
+                퀴즈 시작하기 🚀
+            </button>
+        </section>
+
+        <!-- 2. 퀴즈 진행 화면 (Quiz Screen) -->
+        <section id="quiz-screen" class="hidden bg-white rounded-3xl shadow-xl border border-indigo-50 p-6 sm:p-9 animate-fade-in-up">
+            <!-- 상단 헤더: 문항 번호, 카테고리 뱃지, 진행률 바 -->
+            <div class="mb-6">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2.5">
+                    <span id="category-badge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-600">
+                        동명사 기초
+                    </span>
+                    <span class="text-slate-500">
+                        문제 <strong id="current-q-num" class="text-indigo-600 text-base">1</strong> / <span id="total-q-num">10</span>
+                    </span>
+                </div>
+                <!-- Progress Bar -->
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300 ease-out" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <!-- 문제 영역 -->
+            <div class="mb-6">
+                <!-- 상황 설명 / 한국어 해석 -->
+                <p id="question-meaning" class="text-sm sm:text-base font-medium text-slate-500 mb-2">
+                    "나는 매일 아침 책 읽는 것을 좋아한다."
+                </p>
+                <!-- 영어 빈칸 문장 -->
+                <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/80 mb-4">
+                    <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug tracking-tight">
+                        I enjoy <span class="inline-block min-w-[80px] border-b-2 border-indigo-500 text-indigo-600 text-center px-2">______</span> books every morning.
+                    </h2>
+                </div>
+                <!-- 초보자를 위한 친절한 힌트 박스 -->
+                <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/60 text-amber-900 text-xs sm:text-sm">
+                    <span class="text-base leading-none mt-0.5">💡</span>
+                    <div>
+                        <span class="font-bold">초보자 힌트:</span>
+                        <span id="question-hint">enjoy(즐기다)라는 동사 뒤에는 '~하는 것'을 뜻하는 동명사(-ing)가 와야 자연스러워요!</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4지선다 선택지 컨테이너 -->
+            <div id="options-container" class="grid grid-cols-1 gap-3 mb-6">
+                <!-- JavaScript로 버튼 동적 생성 -->
+            </div>
+
+            <!-- 즉각 피드백 메시지 영역 -->
+            <div id="feedback-box" class="hidden p-4 rounded-2xl mb-6 text-sm sm:text-base font-medium animate-fade-in-up">
+                <div class="flex items-center gap-2 font-bold text-base mb-1" id="feedback-title">
+                    <!-- 정답/오답 타이틀 -->
+                </div>
+                <p id="feedback-desc" class="text-xs sm:text-sm opacity-90 leading-relaxed">
+                    <!-- 간단한 핵심 요약 -->
+                </p>
+            </div>
+
+            <!-- 다음 문제 버튼 -->
+            <div class="flex justify-end">
+                <button id="next-btn" class="hidden w-full sm:w-auto px-8 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2">
+                    <span id="next-btn-text">다음 문제</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. 결과 및 상세 풀이 화면 (Result Screen) -->
+        <section id="result-screen" class="hidden space-y-6 animate-fade-in-up">
+            <!-- 점수 요약 카드 -->
+            <div class="bg-white rounded-3xl shadow-xl border border-indigo-50 p-6 sm:p-10 text-center">
+                <div id="grade-emoji" class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-indigo-50 text-4xl mb-4 shadow-inner">
+                    🎉
+                </div>
+                <div class="inline-block px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-bold mb-2" id="grade-badge">
+                    영문법 마스터
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+                    퀴즈 완료! 수고하셨습니다 👏
+                </h2>
+                <p id="grade-comment" class="text-slate-600 text-sm sm:text-base mb-6">
+                    동명사와 관계대명사 who의 핵심 개념을 완벽하게 이해하셨네요!
+                </p>
+
+                <!-- 점수판 박스 -->
+                <div class="max-w-xs mx-auto bg-slate-50 rounded-2xl p-5 border border-slate-200/80 mb-8">
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">최종 점수</div>
+                    <div class="flex items-baseline justify-center gap-1">
+                        <span id="final-score" class="text-4xl sm:text-5xl font-black text-indigo-600">80</span>
+                        <span class="text-lg font-bold text-slate-400">/ 100점</span>
+                    </div>
+                    <div class="mt-2 text-xs sm:text-sm font-medium text-slate-600">
+                        총 <span id="total-count-res">10</span>문제 중 <strong id="correct-count" class="text-emerald-600">8</strong>문제 정답!
+                    </div>
+                </div>
+
+                <!-- 액션 버튼 -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button id="retry-btn" class="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-lg shadow-indigo-200 transition-all cursor-pointer">
+                        🔄 새로운 문제로 다시 풀기
+                    </button>
+                    <a href="#review-section" class="w-full sm:w-auto px-8 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition-all">
+                        📖 아래에서 상세 풀이 보기
+                    </a>
+                </div>
+            </div>
+
+            <!-- 모든 문제 상세 풀이 섹션 -->
+            <div id="review-section" class="bg-white rounded-3xl shadow-xl border border-indigo-50 p-6 sm:p-9">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-black text-slate-900">📝 이번 회차 모든 문제 상세 풀이</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">틀린 문제뿐만 아니라 맞힌 문제의 핵심 원리도 꼭 복습해 보세요!</p>
+                    </div>
+                </div>
+
+                <!-- 상세 해설 카드들이 삽입될 리스트 -->
+                <div id="review-list" class="space-y-6">
+                    <!-- JavaScript로 동적 생성 -->
+                </div>
+
+                <!-- 하단 다시 풀기 버튼 -->
+                <div class="mt-8 pt-6 border-t border-slate-100 text-center">
+                    <button id="retry-bottom-btn" class="w-full sm:w-auto px-10 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-lg shadow-indigo-200 transition-all cursor-pointer">
+                        🔄 새로운 문제로 다시 도전하기
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * 1. 확장된 문제 은행 (Question Bank: 총 32문제)
+         * - 동명사(gerund) 기초 16문제 + 관계대명사 who(relative_who) 기초 16문제
+         * - 다시 풀 때마다 직전 회차와 겹치지 않도록 새로운 10문제(각 5문제씩)를 무작위 추출합니다.
+         */
+        const questionBank = [
+            // ================= [동명사 기초 16문제] =================
+            {
+                id: "g1",
+                topic: "gerund",
+                category: "동명사 기초 (주어 역할)",
+                meaning: "\"수영하는 것은 나의 가장 좋아하는 취미이다.\"",
+                question: "______ is my favorite hobby.",
+                hint: "동사 swim(수영하다)을 문장 맨 앞에서 '~하는 것'이라는 주어(주인공)로 만들려면 뒤에 무엇을 붙일까요?",
+                options: ["Swim", "Swimming", "Swam", "To swam"],
+                answerIndex: 1,
+                shortSummary: "문장의 맨 앞(주어 자리)에서 '~하는 것'이라고 말할 때는 동사에 -ing를 붙인 동명사를 씁니다.",
+                detailedExplanation: "영어 문장의 맨 앞(주어 자리)에는 원래 명사만 올 수 있어요. '수영하다(swim)'라는 동작을 '수영하는 것'이라는 명사처럼 바꾸어 문장의 주인공으로 쓰려면 동사 뒤에 <strong>-ing</strong>를 붙여 <strong>Swimming</strong>(동명사)으로 만들어 주어야 합니다. (단모음+단자음이라 m을 한 번 더 써서 Swimming이 됩니다!)"
+            },
+            {
+                id: "g2",
+                topic: "gerund",
+                category: "동명사 기초 (주어 역할)",
+                meaning: "\"아침에 일찍 일어나는 것은 쉽지 않다.\"",
+                question: "______ up early in the morning is not easy.",
+                hint: "'일어나다(get up)'를 '일어나는 것'으로 바꿔서 문장의 맨 앞(주어)에 놓아보세요!",
+                options: ["Get", "Getting", "Got", "Gets"],
+                answerIndex: 1,
+                shortSummary: "동사(get)에 -ing를 붙여 '일어나는 것(Getting up)'이라는 주어를 만듭니다.",
+                detailedExplanation: "문장 맨 앞에서 '일찍 일어나는 것'이라는 주어를 만들 때는 동사 원형(Get)을 그대로 쓸 수 없어요. 동사 뒤에 <strong>-ing</strong>를 붙인 동명사 <strong>Getting</strong>을 써서 명사처럼 만들어 주어야 합니다. (get도 단모음+단자음이라 t를 한 번 더 씁니다!)"
+            },
+            {
+                id: "g3",
+                topic: "gerund",
+                category: "동명사 기초 (주어 역할)",
+                meaning: "\"매일 책을 읽는 것은 너에게 좋다.\"",
+                question: "______ books every day is good for you.",
+                hint: "'책을 읽다(read books)'를 '책을 읽는 것'으로 바꿔 문장의 주인공(주어)으로 만들어 주세요.",
+                options: ["Read", "Reads", "Reading", "To reading"],
+                answerIndex: 2,
+                shortSummary: "주어 자리에서 '~하는 것'을 나타낼 때는 동명사(Reading)를 사용합니다.",
+                detailedExplanation: "'책을 읽다(read)'를 '책을 읽는 것'으로 바꾸어 주어 자리에 넣어야 하므로 동명사 <strong>Reading</strong>이 정답입니다. 참고로 'to + 동사원형(To read)'은 가능하지만 'To reading'이라는 표현은 영어에 없으니 주의하세요!"
+            },
+            {
+                id: "g4",
+                topic: "gerund",
+                category: "동명사 기초 (목적어 역할)",
+                meaning: "\"나는 매일 밤 음악 듣는 것을 즐긴다.\"",
+                question: "I enjoy ______ to music every night.",
+                hint: "enjoy(즐기다)는 뒤에 '~하는 것'이라는 동작이 올 때 짝꿍으로 -ing(동명사)만 좋아하는 동사예요!",
+                options: ["listen", "listened", "listening", "to listen"],
+                answerIndex: 2,
+                shortSummary: "enjoy(즐기다) 뒤에는 항상 동명사(-ing)가 옵니다. (enjoy + ~ing)",
+                detailedExplanation: "'음악을 듣다(listen to music)'를 '음악 듣는 것'으로 바꾸어 enjoy(즐기다)의 대상으로 넣어야 해요. 특히 <strong>enjoy, finish(끝내다), mind(꺼리다)</strong> 같은 동사들은 뒤에 to부정사가 아니라 <strong>동명사(-ing)</strong>만을 짝꿍으로 데리고 다닌답니다. 그래서 <strong>listening</strong>이 정답입니다!"
+            },
+            {
+                id: "g5",
+                topic: "gerund",
+                category: "동명사 기초 (목적어 역할)",
+                meaning: "\"그는 방 청소하는 것을 끝마쳤다.\"",
+                question: "He finished ______ his room.",
+                hint: "finish(끝내다) 역시 enjoy처럼 뒤에 '~하는 것'이 올 때 -ing(동명사)만 짝꿍으로 취하는 동사입니다!",
+                options: ["clean", "cleaned", "to clean", "cleaning"],
+                answerIndex: 3,
+                shortSummary: "finish(끝내다) 뒤에는 to부정사가 아닌 동명사(-ing)가 옵니다. (finish + ~ing)",
+                detailedExplanation: "동사 <strong>finish(끝내다)</strong>는 이미 하던 일을 마무리하는 느낌이 강해서, 뒤에 미래 느낌의 to부정사(to clean)가 오지 못하고 항상 <strong>동명사(cleaning)</strong>만 목적어로 취합니다. 'finish + -ing'는 시험에도 정말 자주 나오는 단골 짝꿍이에요!"
+            },
+            {
+                id: "g6",
+                topic: "gerund",
+                category: "동명사 기초 (목적어 역할)",
+                meaning: "\"창문을 좀 열어도 괜찮을까요? (창문 여는 것을 꺼리시나요?)\"",
+                question: "Would you mind ______ the window?",
+                hint: "mind(꺼리다, 싫어하다) 뒤에도 '~하는 것'을 뜻하는 동명사(-ing)만 올 수 있어요!",
+                options: ["open", "opening", "opened", "to open"],
+                answerIndex: 1,
+                shortSummary: "mind(꺼리다)는 뒤에 동명사(-ing)만을 목적어로 취하는 대표적인 동사입니다.",
+                detailedExplanation: "'Would you mind ~ing?'는 '~해 주시겠어요?(~하는 것을 꺼리시나요?)'라는 아주 공손한 부탁 표현입니다. 동사 <strong>mind</strong>는 뒤에 <strong>-ing(동명사)</strong>만 데리고 다니므로 <strong>opening</strong>이 정답입니다."
+            },
+            {
+                id: "g7",
+                topic: "gerund",
+                category: "동명사 기초 (목적어 역할)",
+                meaning: "\"우리 아버지는 작년에 담배 피우는 것을 그만두셨다.\"",
+                question: "My father gave up ______ last year.",
+                hint: "give up(포기하다, 그만두다) 뒤에는 하던 일을 멈춘다는 뜻으로 동명사(-ing)가 옵니다!",
+                options: ["smoke", "smoked", "smoking", "to smoke"],
+                answerIndex: 2,
+                shortSummary: "give up(포기하다/그만두다) 뒤에는 동명사(-ing)를 씁니다. (give up + ~ing)",
+                detailedExplanation: "<strong>give up</strong>은 '포기하다, 그만두다'라는 뜻으로, 뒤에 어떤 행동을 그만두는지 쓸 때 <strong>동명사(-ing)</strong>를 사용합니다. 또 'up'이 전치사이기도 해서 뒤에 명사 형태인 <strong>smoking</strong>(e를 빼고 ing)이 와야 자연스럽습니다."
+            },
+            {
+                id: "g8",
+                topic: "gerund",
+                category: "동명사 기초 (목적어 역할)",
+                meaning: "\"그녀는 아플 때에도 계속해서 일했다.\"",
+                question: "She kept ______ even when she was sick.",
+                hint: "keep(계속 ~하다) 뒤에는 동작이 이어진다는 느낌으로 동명사(-ing)가 짝꿍으로 옵니다!",
+                options: ["work", "working", "worked", "to work"],
+                answerIndex: 1,
+                shortSummary: "keep ~ing는 '계속해서 ~하다'라는 뜻의 아주 자주 쓰이는 동명사 표현입니다.",
+                detailedExplanation: "동사 <strong>keep</strong>의 과거형인 <strong>kept</strong> 뒤에 동작이 올 때는 '계속해서 ~하다(keep + -ing)'라는 형태로 씁니다. 따라서 '일하다(work)'에 -ing를 붙인 <strong>working</strong>이 정답입니다."
+            },
+            {
+                id: "g9",
+                topic: "gerund",
+                category: "동명사 기초 (전치사의 목적어)",
+                meaning: "\"나를 도와주셔서 감사합니다.\"",
+                question: "Thank you for ______ me.",
+                hint: "for(~에 대해)처럼 짧고 위치를 나타내는 말(전치사) 뒤에는 동사가 그냥 올 수 없고 반드시 -ing로 변신해야 해요!",
+                options: ["help", "helped", "helping", "to help"],
+                answerIndex: 2,
+                shortSummary: "전치사(for, in, at, on 등) 뒤에는 무조건 동명사(-ing)가 옵니다!",
+                detailedExplanation: "영어의 아주 중요한 철칙 중 하나! <strong>전치사(for, in, on, at, about 등)</strong> 뒤에는 명사만 올 수 있어요. 만약 동사를 쓰고 싶다면 반드시 <strong>-ing</strong>를 붙여서 동명사로 만들어야 합니다. 따라서 'for + helping'이 되어 '도와주는 것에 대해 감사하다'라는 뜻이 완성됩니다."
+            },
+            {
+                id: "g10",
+                topic: "gerund",
+                category: "동명사 기초 (전치사의 목적어)",
+                meaning: "\"그는 그림 그리는 것을 매우 잘한다.\"",
+                question: "He is very good at ______ pictures.",
+                hint: "'be good at(~을 잘하다)'에서 at은 전치사예요! 전치사 뒤에는 동사에 무엇을 붙일까요?",
+                options: ["draw", "draws", "drawing", "drew"],
+                answerIndex: 2,
+                shortSummary: "전치사 at 뒤에는 명사나 동명사(-ing)가 와야 하므로 drawing이 정답입니다.",
+                detailedExplanation: "<strong>be good at</strong>은 '~을 잘하다'라는 필수 수거입니다. 이때 <strong>at</strong>이 전치사이기 때문에 뒤에 '그리다(draw)'라는 동사가 그대로 올 수 없고, '그리는 것'이라는 동명사 <strong>drawing</strong>으로 변신해야 합니다."
+            },
+            {
+                id: "g11",
+                topic: "gerund",
+                category: "동명사 기초 (전치사의 목적어)",
+                meaning: "\"오늘 오후에 쇼핑하러 가는 게 어때?\"",
+                question: "How about ______ shopping this afternoon?",
+                hint: "'How about ~ing?(~하는 게 어때?)'에서 about도 전치사입니다. 동사 go를 명사처럼 바꿔주세요!",
+                options: ["go", "going", "went", "gone"],
+                answerIndex: 1,
+                shortSummary: "전치사 about 뒤에는 동명사(-ing)가 옵니다. (How about ~ing? = ~하는 게 어때?)",
+                detailedExplanation: "상대방에게 가볍게 제안할 때 쓰는 <strong>How about ~ing?</strong> 표현입니다. <strong>about</strong>이 전치사이므로 뒤에 오는 동사 go는 반드시 <strong>going</strong>(동명사) 형태가 되어야 합니다."
+            },
+            {
+                id: "g12",
+                topic: "gerund",
+                category: "동명사 기초 (전치사의 목적어)",
+                meaning: "\"나는 오늘 밤에 영화 보는 것에 관심이 있다.\"",
+                question: "I am interested in ______ a movie tonight.",
+                hint: "'be interested in(~에 관심이 있다)'의 in 역시 전치사! 전치사 뒤에는 동명사(-ing)가 와요.",
+                options: ["watch", "watched", "watching", "to watch"],
+                answerIndex: 2,
+                shortSummary: "전치사 in 뒤에는 동사 원형이나 to부정사가 올 수 없고 동명사(watching)만 가능합니다.",
+                detailedExplanation: "<strong>in</strong>은 전치사이기 때문에 뒤에 명사 역할을 하는 단어만 올 수 있습니다. '영화를 보다(watch a movie)'를 '영화를 보는 것'이라는 명사 덩어리로 만들기 위해 <strong>watching</strong>을 사용합니다."
+            },
+            {
+                id: "g13",
+                topic: "gerund",
+                category: "동명사 기초 (보어 역할)",
+                meaning: "\"그녀의 직업은 아이들에게 영어를 가르치는 것이다.\"",
+                question: "Her job is ______ English to children.",
+                hint: "'그녀의 직업 = 영어를 가르치는 것'이 되도록 be동사(is) 뒤에 '~하는 것'이라는 뜻을 만들어 주세요.",
+                options: ["teach", "teaching", "taught", "teaches"],
+                answerIndex: 1,
+                shortSummary: "be동사 뒤에서 주어의 상태를 보충 설명할 때도 '~하는 것'이라는 뜻의 동명사(-ing)를 씁니다.",
+                detailedExplanation: "'그녀의 직업(Her job)'이 무엇인지 보충 설명(보어)해 주는 자리입니다. '가르치다(teach)'가 아니라 <strong>'가르치는 것'</strong>이라고 해석되어야 문장이 자연스럽기 때문에 동명사 <strong>teaching</strong>을 사용합니다."
+            },
+            {
+                id: "g14",
+                topic: "gerund",
+                category: "동명사 기초 (보어 역할)",
+                meaning: "\"내가 가장 좋아하는 활동은 공원에서 산책하는 것이다.\"",
+                question: "My favorite activity is ______ in the park.",
+                hint: "'내 최애 활동 = 산책하는 것(walk)'이 되도록 be동사(is) 뒤에 동명사를 넣어주세요!",
+                options: ["walk", "walked", "walking", "walks"],
+                answerIndex: 2,
+                shortSummary: "주어(My favorite activity)를 설명하는 보어 자리에서 '~하는 것'을 뜻하는 동명사 walking을 씁니다.",
+                detailedExplanation: "문장의 주어인 '내가 가장 좋아하는 활동'이 곧 '산책하는 것'이라는 의미가 되도록 be동사(is) 뒤에 동명사 <strong>walking</strong>을 넣었습니다. 진행형('걷고 있는 중이다')이 아니라 명사처럼 '~하는 것'으로 해석되는 동명사입니다!"
+            },
+            {
+                id: "g15",
+                topic: "gerund",
+                category: "동명사 기초 (자주 쓰는 표현)",
+                meaning: "\"우리는 주말마다 함께 쇼핑하러 간다.\"",
+                question: "We go ______ together every weekend.",
+                hint: "'~하러 가다'라고 할 때 'go + 동사ing' 표현을 정말 많이 써요! (예: go swimming 수영하러 가다)",
+                options: ["shop", "shopping", "shopped", "to shop"],
+                answerIndex: 1,
+                shortSummary: "'go + ~ing'는 '~하러 가다'라는 뜻의 관용 표현입니다. (go shopping = 쇼핑하러 가다)",
+                detailedExplanation: "운동이나 여가 활동을 하러 간다고 말할 때는 <strong>go + 동명사(-ing)</strong> 패턴을 사용합니다. (예: go swimming, go camping, go fishing) 'shop'은 단모음+단자음이므로 p를 한 번 더 써서 <strong>shopping</strong>이 됩니다."
+            },
+            {
+                id: "g16",
+                topic: "gerund",
+                category: "동명사 기초 (자주 쓰는 표현)",
+                meaning: "\"텔레비전 보는 것을 멈추고 숙제를 해라.\"",
+                question: "Stop ______ TV and do your homework.",
+                hint: "하던 행동(TV 보기)을 '멈추다'라고 할 때는 stop 뒤에 동명사(-ing)를 씁니다!",
+                options: ["watch", "watching", "watched", "watches"],
+                answerIndex: 1,
+                shortSummary: "stop + ~ing는 '(하던 일을) ~하는 것을 멈추다'라는 뜻입니다.",
+                detailedExplanation: "<strong>stop + 동명사(-ing)</strong>는 '지금 하고 있는 ~하는 것을 멈추다'라는 뜻이에요. TV를 보고 있던 행동을 멈추라는 의미이므로 <strong>watching</strong>이 정답입니다. (참고로 stop to watch는 'TV를 보기 위해 하던 일을 멈추다'라는 전혀 다른 뜻이 됩니다!)"
+            },
+
+            // ================= [관계대명사 who 기초 16문제] =================
+            {
+                id: "w1",
+                topic: "relative_who",
+                category: "관계대명사 who (주격)",
+                meaning: "\"저기에서 달리고 있는 저 소년은 내 남동생이다.\"",
+                question: "The boy ______ is running over there is my brother.",
+                hint: "빈칸 바로 앞에 있는 'The boy(그 소년)'는 사물일까요, 사람일까요? 사람을 꾸며줄 때 쓰는 단어를 골라보세요!",
+                options: ["which", "who", "what", "where"],
+                answerIndex: 1,
+                shortSummary: "앞에 나온 명사가 '사람(The boy)'이고 뒤에서 그 사람을 설명해 줄 때는 관계대명사 who를 씁니다.",
+                detailedExplanation: "앞에 있는 <strong>The boy(그 소년)</strong>가 어떤 소년인지 뒤에서 '저기서 달리고 있는'이라고 설명해 주고 싶을 때 연결고리가 필요해요. 설명하려는 대상(선행사)이 <strong>사람</strong>일 때는 관계대명사 <strong>who</strong>를 사용합니다. (사물이나 동물일 때는 which를 써요!)"
+            },
+            {
+                id: "w2",
+                topic: "relative_who",
+                category: "관계대명사 who (주격)",
+                meaning: "\"나는 영어를 매우 잘 가르치는 선생님을 알고 있다.\"",
+                question: "I know a teacher ______ teaches English very well.",
+                hint: "앞에 있는 'a teacher(선생님)'를 꾸며주면서, 바로 뒤에 동사(teaches)가 이어지고 있어요!",
+                options: ["who", "whose", "which", "whom"],
+                answerIndex: 0,
+                shortSummary: "사람(a teacher)을 꾸며주며 뒤의 동사(teaches)의 주어 역할을 하므로 주격 관계대명사 who가 정답입니다.",
+                detailedExplanation: "선행사(꾸밈을 받는 말)가 <strong>a teacher(사람)</strong>이고, 빈칸 바로 뒤에 <strong>teaches(가르친다)</strong>라는 동사가 나오죠? '그 선생님이 영어를 가르친다'에서 주어 역할을 대신하면서 문장을 이어주는 말은 주격 관계대명사 <strong>who</strong>입니다."
+            },
+            {
+                id: "w3",
+                topic: "relative_who",
+                category: "관계대명사 who (목적격)",
+                meaning: "\"그녀는 내가 어제 만났던 그 소녀이다.\"",
+                question: "She is the girl ______ I met yesterday.",
+                hint: "앞에 'the girl(그 소녀)'이라는 사람이 있고, 뒤에 '내가 어제 만났다(I met)'라는 말이 이어져 소녀를 꾸며주고 있어요.",
+                options: ["which", "who", "where", "when"],
+                answerIndex: 1,
+                shortSummary: "사람(the girl)을 뒤에서 꾸며줄 때, 목적어 역할을 대신할 때도 who를 자연스럽게 사용합니다.",
+                detailedExplanation: "원래 두 문장 'She is the girl.'과 'I met her yesterday.'가 합쳐진 문장이에요. 겹치는 대상인 <strong>the girl(사람)</strong>을 뒤에서 꾸며주기 위해 관계대명사를 쓰는데, 목적격 자리(whom)에서도 현대 영어에서는 <strong>who</strong>를 아주 자연스럽고 널리 사용합니다. (참고로 목적격 관계대명사는 생략할 수도 있어요!)"
+            },
+            {
+                id: "w4",
+                topic: "relative_who",
+                category: "관계대명사 who (사람 vs 사물 구별)",
+                meaning: "\"나는 친절한 사람들을 좋아한다.\"",
+                question: "I like people ______ are kind.",
+                hint: "people(사람들)은 여러 명(복수)이지만 역시 '사람'이에요! 사람 뒤에 붙는 관계대명사는 무엇일까요?",
+                options: ["which", "who", "what", "it"],
+                answerIndex: 1,
+                shortSummary: "사람이 한 명이든 여러 명(people)이든 상관없이 '사람'을 꾸며줄 때는 who를 씁니다.",
+                detailedExplanation: "앞에 있는 <strong>people(사람들)</strong>이 어떤 사람들인지 '친절한(are kind)'이라고 설명해 주는 구조입니다. 단수든 복수든 선행사가 <strong>사람</strong>이면 고민하지 말고 <strong>who</strong>를 선택하면 됩니다! (뒤에 복수 동사 are가 온 것도 확인해 보세요.)"
+            },
+            {
+                id: "w5",
+                topic: "relative_who",
+                category: "관계대명사 who (주격)",
+                meaning: "\"피아노를 잘 치는 한 남자가 저기 있다.\"",
+                question: "There is a man ______ plays the piano well.",
+                hint: "'한 남자(a man)'를 뒤에서 '피아노를 잘 치는'이라고 꾸며주고 있어요. 사람 뒤에 오는 연결고리는?",
+                options: ["who", "which", "whose", "whom"],
+                answerIndex: 0,
+                shortSummary: "선행사가 사람(a man)이고 뒤에서 동작(plays)을 설명하므로 주격 관계대명사 who가 정답입니다.",
+                detailedExplanation: "'There is a man(한 남자가 있다)'에서 그 남자가 어떤 남자인지 구체적으로 알려주기 위해 관계대명사를 붙였습니다. <strong>a man</strong>은 사람이므로 <strong>who</strong>를 쓰고, 한 명(3인칭 단수)이기 때문에 뒤에 동사도 <strong>plays</strong>(-s 붙음)가 온 아주 깔끔한 문장입니다!"
+            },
+            {
+                id: "w6",
+                topic: "relative_who",
+                category: "관계대명사 who (주격)",
+                meaning: "\"부산에 살고 있는 내 친구가 내일 나를 방문할 것이다.\"",
+                question: "My friend ______ lives in Busan will visit me tomorrow.",
+                hint: "앞에 있는 'My friend(내 친구)'는 사람이죠? 어떤 친구인지 뒤에서 설명해 주는 연결고리를 찾아보세요.",
+                options: ["which", "who", "where", "what"],
+                answerIndex: 1,
+                shortSummary: "선행사가 'My friend(사람)'이므로 뒤에서 꾸며줄 때 관계대명사 who를 씁니다.",
+                detailedExplanation: "주어인 <strong>My friend(내 친구)</strong>가 '부산에 살고 있는(lives in Busan)' 친구라는 것을 알려주기 위해 관계대명사 <strong>who</strong>를 사용했습니다. 친구는 사람이니까 사물에 쓰는 which가 아니라 <strong>who</strong>가 와야 해요!"
+            },
+            {
+                id: "w7",
+                topic: "relative_who",
+                category: "관계대명사 who (주격)",
+                meaning: "\"쿠키를 만들고 있는 저 여자는 나의 이모이다.\"",
+                question: "The woman ______ is baking cookies is my aunt.",
+                hint: "'The woman(그 여자)'을 뒤에서 '쿠키를 굽고 있는'이라고 꾸며주고 있어요. 사람 뒤에 오는 관계대명사는?",
+                options: ["who", "which", "what", "when"],
+                answerIndex: 0,
+                shortSummary: "사람(The woman)을 꾸며주는 주격 관계대명사 who가 정답입니다.",
+                detailedExplanation: "앞에 나온 명사 <strong>The woman(그 여자)</strong>이 사람이고, 빈칸 뒤에 'is baking(굽고 있다)'이라는 동사가 이어지므로 주격 관계대명사 <strong>who</strong>가 정확히 들어갈 자리입니다."
+            },
+            {
+                id: "w8",
+                topic: "relative_who",
+                category: "관계대명사 who (주격)",
+                meaning: "\"나에게는 세 가지 언어를 말할 수 있는 사촌이 한 명 있다.\"",
+                question: "I have a cousin ______ can speak three languages.",
+                hint: "'a cousin(사촌)'은 가족이자 '사람'이에요! 사람 뒤에서 설명을 이어주는 단어는 무엇일까요?",
+                options: ["which", "who", "where", "whose"],
+                answerIndex: 1,
+                shortSummary: "선행사 a cousin(사촌)은 사람이므로 관계대명사 who를 사용합니다.",
+                detailedExplanation: "<strong>a cousin(사촌)</strong>이 어떤 사촌인지 '세 가지 언어를 말할 수 있는(can speak three languages)'이라고 뒤에서 꾸며주고 있습니다. 사촌은 사람이므로 <strong>who</strong>를 선택해야 합니다."
+            },
+            {
+                id: "w9",
+                topic: "relative_who",
+                category: "관계대명사 who (목적격)",
+                meaning: "\"우리가 파티에 초대했던 그 남자는 아주 재미있었다.\"",
+                question: "The man ______ we invited to the party was very funny.",
+                hint: "'The man(그 남자)'을 뒤에서 '우리가 파티에 초대했던'이라고 설명해 주고 있어요!",
+                options: ["which", "who", "what", "where"],
+                answerIndex: 1,
+                shortSummary: "선행사가 사람(The man)일 때 뒤에서 꾸며주는 관계대명사로 who를 씁니다.",
+                detailedExplanation: "원래 'The man was very funny.'와 'We invited him to the party.' 두 문장이 합쳐진 구조입니다. <strong>The man(사람)</strong>을 뒤에서 꾸며주는 자리이므로 관계대명사 <strong>who</strong>(또는 whom)가 들어갑니다."
+            },
+            {
+                id: "w10",
+                topic: "relative_who",
+                category: "관계대명사 who (주격)",
+                meaning: "\"무대 위에서 노래를 부르고 있는 그 가수를 봐!\"",
+                question: "Look at the singer ______ is singing on the stage!",
+                hint: "'the singer(그 가수)'는 사람이죠? 무대 위에서 노래하는 가수라고 뒤에서 꾸며주려면 어떤 단어가 필요할까요?",
+                options: ["who", "which", "what", "it"],
+                answerIndex: 0,
+                shortSummary: "선행사가 사람(the singer)이고 뒤에 동사(is singing)가 이어지므로 who를 씁니다.",
+                detailedExplanation: "<strong>the singer(그 가수)</strong>라는 사람을 가리키면서 '무대 위에서 노래하고 있는'이라는 설명을 덧붙일 때는 관계대명사 <strong>who</strong>를 씁니다."
+            },
+            {
+                id: "w11",
+                topic: "relative_who",
+                category: "관계대명사 who (주격)",
+                meaning: "\"그녀는 다른 사람들을 돕는 것을 좋아하는 소녀이다.\"",
+                question: "She is a girl ______ likes helping others.",
+                hint: "앞에 'a girl(한 소녀)'이라는 사람이 있고, 바로 뒤에 동사 'likes(좋아한다)'가 나오고 있어요!",
+                options: ["which", "who", "whose", "where"],
+                answerIndex: 1,
+                shortSummary: "사람(a girl)을 선행사로 받아 뒤의 동사(likes)의 주어 역할을 하는 who가 정답입니다.",
+                detailedExplanation: "이번 문장에는 관계대명사 <strong>who</strong>와 동명사 <strong>helping</strong>이 함께 들어있어요! 먼저 <strong>a girl(사람)</strong>을 뒤에서 꾸며주어야 하므로 관계대명사 <strong>who</strong>가 들어가고, 소녀가 한 명이므로 동사도 likes가 쓰였습니다."
+            },
+            {
+                id: "w12",
+                topic: "relative_who",
+                category: "관계대명사 who (사람 vs 사물 구별)",
+                meaning: "\"제시간에 도착한 학생들은 시험을 통과했다.\"",
+                question: "The students ______ arrived on time passed the test.",
+                hint: "'The students(학생들)'는 사람일까요, 사물일까요? 사람 뒤에 붙는 관계대명사를 골라보세요!",
+                options: ["which", "who", "what", "when"],
+                answerIndex: 1,
+                shortSummary: "선행사가 'The students(학생들 = 사람)'이므로 관계대명사 who가 정답입니다.",
+                detailedExplanation: "<strong>The students(학생들)</strong>이 어떤 학생들인지 '제시간에 도착한(arrived on time)'이라고 설명해 주는 문장입니다. 학생들은 사람이므로 <strong>who</strong>를 사용해야 합니다."
+            },
+            {
+                id: "w13",
+                topic: "relative_who",
+                category: "관계대명사 who (주격)",
+                meaning: "\"아픈 동물들을 돌보는 사람은 수의사라고 불린다.\"",
+                question: "A person ______ takes care of sick animals is called a vet.",
+                hint: "'A person(한 사람)'을 뒤에서 '아픈 동물들을 돌보는'이라고 설명해 주고 있어요!",
+                options: ["which", "who", "where", "what"],
+                answerIndex: 1,
+                shortSummary: "사람을 뜻하는 A person 뒤에서 설명을 이어주는 관계대명사 who가 정답입니다.",
+                detailedExplanation: "직업의 뜻을 설명할 때 'A person who ~(~하는 사람)' 패턴을 정말 많이 씁니다! <strong>A person</strong>은 당연히 사람이므로 관계대명사 <strong>who</strong>를 씁니다."
+            },
+            {
+                id: "w14",
+                topic: "relative_who",
+                category: "관계대명사 who (목적격)",
+                meaning: "\"어제 우리를 도와주었던 그 경찰관은 매우 친절했다.\"",
+                question: "The police officer ______ helped us yesterday was very kind.",
+                hint: "'The police officer(그 경찰관)'는 사람이죠? 뒤에서 '어제 우리를 도와주었던'이라고 꾸며주고 있어요.",
+                options: ["who", "which", "what", "where"],
+                answerIndex: 0,
+                shortSummary: "선행사가 사람(The police officer)이므로 관계대명사 who를 사용합니다.",
+                detailedExplanation: "주어인 <strong>The police officer(그 경찰관)</strong>가 어떤 경찰관인지 '어제 우리를 도와주었던(helped us yesterday)'이라고 구체화해 주는 자리입니다. 사람이므로 <strong>who</strong>가 정답입니다."
+            },
+            {
+                id: "w15",
+                topic: "relative_who",
+                category: "관계대명사 who (수일치 기초)",
+                meaning: "\"창문 옆에 앉아 있는 그 소녀들은 나의 반 친구들이다.\"",
+                question: "The girls who ______ sitting by the window are my classmates.",
+                hint: "관계대명사 who 바로 앞을 보세요! 'The girls(소녀들)'는 한 명일까요, 여러 명일까요? 알맞은 be동사를 골라보세요!",
+                options: ["is", "are", "was", "am"],
+                answerIndex: 1,
+                shortSummary: "관계대명사 who 뒤의 동사는 who 앞의 명사(선행사)에 수를 맞춥니다. The girls(복수)이므로 are가 정답입니다.",
+                detailedExplanation: "조금 특별한 응용 문제예요! 관계대명사 <strong>who</strong>는 앞의 명사를 그대로 대신하므로, who 뒤에 오는 동사의 단수/복수는 <strong>who 바로 앞의 명사</strong>가 결정합니다. 앞의 <strong>The girls(소녀들)</strong>가 여러 명(복수)이고 문장 시제가 현재(are)이므로 <strong>are</strong>가 정답입니다!"
+            },
+            {
+                id: "w16",
+                topic: "relative_who",
+                category: "관계대명사 who (수일치 기초)",
+                meaning: "\"모자를 쓰고 있는 그 소년은 나의 남동생이다.\"",
+                question: "The boy who ______ wearing a cap is my younger brother.",
+                hint: "who 바로 앞의 'The boy(그 소년)'는 한 명(단수)이에요! 현재 상태를 나타내는 알맞은 be동사는?",
+                options: ["is", "are", "were", "am"],
+                answerIndex: 0,
+                shortSummary: "who 앞의 선행사 'The boy'가 한 명(단수)이므로 뒤의 동사도 단수형인 is를 씁니다.",
+                detailedExplanation: "관계대명사 <strong>who</strong> 바로 앞에 있는 선행사가 <strong>The boy(한 명의 소년)</strong>로 단수이고, 뒤의 주동사도 현재시제(is)이므로 빈칸에는 단수형 be동사인 <strong>is</strong>가 들어가는 것이 자연스럽습니다."
+            }
+        ];
+
+        /**
+         * 2. 앱 상태 관리 및 랜덤 셔플 유틸리티
+         */
+        let quizData = []; // 현재 회차에 출제된 10문제 저장 배열
+        let previousQuestionIds = new Set(); // 직전 회차에 출제된 문제 ID 기록 (중복 최소화)
+        let currentQuestionIndex = 0;
+        let userAnswers = []; // 각 문제별 사용자가 선택한 옵션 인덱스 저장
+        let isAnswered = false;
+
+        // 피셔-예이츠(Fisher-Yates) 무작위 셔플 함수
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // 직전 회차 문제를 피해 특정 주제에서 count개만큼 무작위로 뽑는 함수
+        function pickFreshQuestions(topicPool, count) {
+            const unseen = topicPool.filter(q => !previousQuestionIds.has(q.id));
+            const seen = topicPool.filter(q => previousQuestionIds.has(q.id));
+
+            // 안 풀었던 문제를 우선 셔플하여 뽑고, 부족하면 이전에 풀었던 문제에서 보충
+            const combined = [...shuffleArray(unseen), ...shuffleArray(seen)];
+            return combined.slice(0, count);
+        }
+
+        // 매 회차 새로운 10문제(동명사 5 + 관계대명사 who 5)를 구성하고 보기 순서도 셔플
+        function generateNewQuizSet() {
+            const gerundPool = questionBank.filter(q => q.topic === "gerund");
+            const whoPool = questionBank.filter(q => q.topic === "relative_who");
+
+            const selectedGerunds = pickFreshQuestions(gerundPool, 5);
+            const selectedWhos = pickFreshQuestions(whoPool, 5);
+
+            // 두 주제의 문제를 합친 뒤 전체 문제 순서를 무작위로 섞음
+            const merged = shuffleArray([...selectedGerunds, ...selectedWhos]);
+
+            // 다음 회차 중복 방지를 위해 이번 회차 문제 ID 저장
+            previousQuestionIds = new Set(merged.map(q => q.id));
+
+            // 각 문제의 4지선다 선택지 순서도 매번 새롭게 셔플 (정답 인덱스 자동 재계산)
+            quizData = merged.map(q => {
+                const optionObjects = q.options.map((text, idx) => ({
+                    text,
+                    isCorrect: idx === q.answerIndex
+                }));
+                const shuffledOptions = shuffleArray(optionObjects);
+
+                return {
+                    ...q,
+                    options: shuffledOptions.map(o => o.text),
+                    answerIndex: shuffledOptions.findIndex(o => o.isCorrect)
+                };
+            });
+        }
+
+        /**
+         * 3. DOM 요소 참조
+         */
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const nextBtnText = document.getElementById('next-btn-text');
+        const retryBtn = document.getElementById('retry-btn');
+        const retryBottomBtn = document.getElementById('retry-bottom-btn');
+
+        const categoryBadge = document.getElementById('category-badge');
+        const currentQNum = document.getElementById('current-q-num');
+        const totalQNum = document.getElementById('total-q-num');
+        const progressBar = document.getElementById('progress-bar');
+
+        const questionMeaning = document.getElementById('question-meaning');
+        const questionText = document.getElementById('question-text');
+        const questionHint = document.getElementById('question-hint');
+        const optionsContainer = document.getElementById('options-container');
+
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackDesc = document.getElementById('feedback-desc');
+
+        /**
+         * 4. 화려한 폭죽(Fireworks & Confetti) Canvas 엔진
+         * 외부 라이브러리 없이 부드럽고 경쾌한 폭죽 효과를 구현합니다.
+         */
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationFrameId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y, color, isConfetti = false) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.isConfetti = isConfetti;
+                
+                const angle = Math.random() * Math.PI * 2;
+                const speed = isConfetti ? (Math.random() * 8 + 4) : (Math.random() * 7 + 2);
+                
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed - (isConfetti ? 4 : 1);
+                
+                this.gravity = 0.18;
+                this.friction = 0.96;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.012;
+                this.size = isConfetti ? (Math.random() * 7 + 4) : (Math.random() * 3.5 + 2);
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 10;
+            }
+
+            update() {
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+                this.rotation += this.rotationSpeed;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.fillStyle = this.color;
+
+                if (this.isConfetti) {
+                    // 색종이 조각 형태
+                    ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size * 0.6);
+                } else {
+                    // 빛나는 폭죽 불꽃 원형 형태
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        const fireworkColors = [
+            '#4F46E5', // Indigo
+            '#10B981', // Emerald
+            '#F59E0B', // Amber
+            '#EC4899', // Pink
+            '#06B6D4', // Cyan
+            '#8B5CF6', // Violet
+            '#F43F5E'  // Rose
+        ];
+
+        function createFireworkBurst(x, y, count = 45) {
+            const baseColor = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+            for (let i = 0; i < count; i++) {
+                const color = Math.random() > 0.3 
+                    ? fireworkColors[Math.floor(Math.random() * fireworkColors.length)] 
+                    : baseColor;
+                const isConfetti = Math.random() > 0.45;
+                particles.push(new Particle(x, y, color, isConfetti));
+            }
+            if (!animationFrameId) {
+                animateFireworks();
+            }
+        }
+
+        function triggerCelebrationFireworks() {
+            const w = canvas.width;
+            const h = canvas.height;
+            
+            // 중앙, 좌측 상단, 우측 상단에서 시차를 두고 3연발 폭죽 발사!
+            createFireworkBurst(w * 0.5, h * 0.35, 55);
+            setTimeout(() => createFireworkBurst(w * 0.25, h * 0.28, 45), 180);
+            setTimeout(() => createFireworkBurst(w * 0.75, h * 0.30, 45), 340);
+        }
+
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                p.draw();
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            if (particles.length > 0) {
+                animationFrameId = requestAnimationFrame(animateFireworks);
+            } else {
+                animationFrameId = null;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        /**
+         * 5. 퀴즈 로직 함수들
+         */
+        function startQuiz() {
+            // 매번 시작하거나 다시 풀 때 새로운 문제 세트(10문제) 생성
+            generateNewQuizSet();
+
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            totalQNum.textContent = quizData.length;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIndex];
+
+            // 진행도 업데이트
+            currentQNum.textContent = currentQuestionIndex + 1;
+            const progressPercent = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            // 카테고리 및 문제 텍스트 렌더링
+            categoryBadge.textContent = q.category;
+            questionMeaning.textContent = q.meaning;
+            
+            // 빈칸(______) 강조 스타일링
+            const formattedQuestion = q.question.replace(
+                '______',
+                '<span id="blank-slot" class="inline-block min-w-[90px] border-b-2 border-indigo-500 text-indigo-600 text-center px-2 transition-all">______</span>'
+            );
+            questionText.innerHTML = formattedQuestion;
+            questionHint.textContent = q.hint;
+
+            // 피드백 및 다음 버튼 초기화
+            feedbackBox.classList.add('hidden');
+            feedbackBox.className = 'hidden p-4 rounded-2xl mb-6 text-sm sm:text-base font-medium animate-fade-in-up';
+            nextBtn.classList.add('hidden');
+
+            // 선택지 버튼 생성
+            optionsContainer.innerHTML = '';
+            const optionLabels = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optionText, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/30 flex items-center justify-between gap-3 cursor-pointer group';
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3.5">
+                        <span class="option-label w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-indigo-100 text-slate-600 group-hover:text-indigo-700 font-bold text-sm flex items-center justify-center transition-colors">
+                            ${optionLabels[index]}
+                        </span>
+                        <span class="font-bold text-base sm:text-lg text-slate-800">${optionText}</span>
+                    </div>
+                    <span class="status-icon text-lg"></span>
+                `;
+                btn.addEventListener('click', () => handleOptionSelect(index, btn));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleOptionSelect(selectedIndex, selectedBtn) {
+            if (isAnswered) return; // 중복 클릭 방지
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.answerIndex;
+            userAnswers[currentQuestionIndex] = selectedIndex;
+
+            const allButtons = optionsContainer.querySelectorAll('button');
+            const blankSlot = document.getElementById('blank-slot');
+
+            // 빈칸에 정답 단어 채워넣기
+            if (blankSlot) {
+                blankSlot.textContent = q.options[q.answerIndex];
+                blankSlot.classList.remove('border-indigo-500', 'text-indigo-600');
+                blankSlot.classList.add(
+                    isCorrect ? 'border-emerald-500' : 'border-rose-500',
+                    isCorrect ? 'text-emerald-600' : 'text-rose-600'
+                );
+            }
+
+            // 모든 버튼 비활성화 및 정답/오답 스타일 적용
+            allButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-indigo-400', 'hover:bg-indigo-50/30', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+
+                const labelSpan = btn.querySelector('.option-label');
+                const iconSpan = btn.querySelector('.status-icon');
+
+                if (idx === q.answerIndex) {
+                    // 정답 버튼 초록색 하이라이트
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50/80');
+                    labelSpan.classList.remove('bg-slate-100', 'text-slate-600');
+                    labelSpan.classList.add('bg-emerald-500', 'text-white');
+                    iconSpan.textContent = '✅';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    // 사용자가 고른 오답 버튼 빨간색 하이라이트
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-rose-500', 'bg-rose-50/80', 'animate-shake');
+                    labelSpan.classList.remove('bg-slate-100', 'text-slate-600');
+                    labelSpan.classList.add('bg-rose-500', 'text-white');
+                    iconSpan.textContent = '❌';
+                } else {
+                    // 나머지 선택지 흐리게 처리
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // 피드백 박스 표시 및 폭죽 효과
+            feedbackBox.classList.remove('hidden');
+            if (isCorrect) {
+                // 폭죽 발사!
+                triggerCelebrationFireworks();
+
+                feedbackBox.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-900');
+                feedbackTitle.innerHTML = '<span>🎉 정답입니다! 훌륭해요!</span>';
+            } else {
+                feedbackBox.classList.add('bg-rose-50', 'border', 'border-rose-200', 'text-rose-900');
+                feedbackTitle.innerHTML = `<span>💪 아쉽네요! 정답은 "${q.options[q.answerIndex]}" 입니다.</span>`;
+            }
+            feedbackDesc.textContent = q.shortSummary;
+
+            // 다음 버튼 표시 (마지막 문제일 경우 문구 변경)
+            if (currentQuestionIndex === quizData.length - 1) {
+                nextBtnText.textContent = '결과 및 상세 풀이 보기';
+            } else {
+                nextBtnText.textContent = '다음 문제';
+            }
+            nextBtn.classList.remove('hidden');
+        }
+
+        function handleNextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // 점수 계산
+            let correctCount = 0;
+            quizData.forEach((q, idx) => {
+                if (userAnswers[idx] === q.answerIndex) {
+                    correctCount++;
+                }
+            });
+
+            const totalCount = quizData.length;
+            const score = Math.round((correctCount / totalCount) * 100);
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('total-count-res').textContent = totalCount;
+
+            // 등급 산정
+            const gradeEmoji = document.getElementById('grade-emoji');
+            const gradeBadge = document.getElementById('grade-badge');
+            const gradeComment = document.getElementById('grade-comment');
+
+            if (score === 100) {
+                gradeEmoji.textContent = '👑';
+                gradeBadge.textContent = '완벽한 영문법 마스터';
+                gradeComment.textContent = '단 한 문제도 틀리지 않으셨네요! 동명사와 관계대명사 who를 완벽히 정복하셨습니다!';
+                triggerCelebrationFireworks();
+            } else if (score >= 80) {
+                gradeEmoji.textContent = '🏆';
+                gradeBadge.textContent = '영문법 우등생';
+                gradeComment.textContent = '대단해요! 핵심 원리를 아주 잘 이해하고 계십니다. 틀린 문제만 살짝 확인해 보세요.';
+                triggerCelebrationFireworks();
+            } else if (score >= 50) {
+                gradeEmoji.textContent = '🌱';
+                gradeBadge.textContent = '성장하는 영문법 새싹';
+                gradeComment.textContent = '절반 이상 맞히셨어요! 아래 상세 풀이를 읽어보시면 금방 100점을 받으실 수 있어요.';
+            } else {
+                gradeEmoji.textContent = '🔥';
+                gradeBadge.textContent = '열정 가득 영문법 도전자';
+                gradeComment.textContent = '시작이 반입니다! 아래 초보자 맞춤 해설을 차근차근 읽고 다시 도전해 보세요!';
+            }
+
+            // 모든 문제 상세 풀이 렌더링
+            renderReviewList();
+        }
+
+        function renderReviewList() {
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            quizData.forEach((q, idx) => {
+                const userSelectedIdx = userAnswers[idx];
+                const isCorrect = userSelectedIdx === q.answerIndex;
+                const userSelectedText = userSelectedIdx !== undefined ? q.options[userSelectedIdx] : '미선택';
+                const correctText = q.options[q.answerIndex];
+
+                // 완성된 영어 문장 (정답 강조)
+                const completedSentence = q.question.replace(
+                    '______',
+                    `<span class="underline decoration-2 underline-offset-4 font-black ${isCorrect ? 'text-emerald-600' : 'text-indigo-600'}">${correctText}</span>`
+                );
+
+                const card = document.createElement('article');
+                card.className = `p-5 sm:p-6 rounded-2xl border-2 ${isCorrect ? 'border-emerald-100 bg-emerald-50/20' : 'border-rose-100 bg-rose-50/20'}`;
+
+                card.innerHTML = `
+                    <!-- 문항 헤더 -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg font-black text-xs text-white ${isCorrect ? 'bg-emerald-500' : 'bg-rose-500'}">
+                                Q${idx + 1}
+                            </span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600">
+                                ${q.category}
+                            </span>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">
+                            ${isCorrect ? '⭕ 정답' : '❌ 오답'}
+                        </span>
+                    </div>
+
+                    <!-- 완성 문장 및 해석 -->
+                    <div class="mb-4">
+                        <p class="text-base sm:text-lg font-bold text-slate-900 mb-1">
+                            ${completedSentence}
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-500">
+                            ${q.meaning}
+                        </p>
+                    </div>
+
+                    <!-- 내 선택 vs 정답 비교 배지 -->
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-4 p-3 rounded-xl bg-white border border-slate-200/80 text-xs sm:text-sm mb-4">
+                        <div>
+                            <span class="text-slate-400 mr-1.5">내가 고른 답:</span>
+                            <strong class="${isCorrect ? 'text-emerald-600' : 'text-rose-600 line-through'}">${userSelectedText}</strong>
+                        </div>
+                        ${!isCorrect ? `
+                        <div class="text-slate-300">|</div>
+                        <div>
+                            <span class="text-slate-400 mr-1.5">정답:</span>
+                            <strong class="text-emerald-600">${correctText}</strong>
+                        </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- 친절한 문법 상세 해설 -->
+                    <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-100/80 text-slate-700 text-xs sm:text-sm leading-relaxed">
+                        <div class="font-bold text-indigo-900 mb-1 flex items-center gap-1.5">
+                            <span>💡</span> 선생님 해설
+                        </div>
+                        <p>${q.detailedExplanation}</p>
+                    </div>
+                `;
+
+                reviewList.appendChild(card);
+            });
+        }
+
+        /**
+         * 6. 이벤트 리스너 연결
+         */
+        startBtn.addEventListener('click', startQuiz);
+        nextBtn.addEventListener('click', handleNextQuestion);
+        retryBtn.addEventListener('click', startQuiz);
+        retryBottomBtn.addEventListener('click', startQuiz);
+    </script>
+</body>
+</html>
